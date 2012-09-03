@@ -1,1 +1,3 @@
-Welcome to the ragtime wiki!
+Ragtime is a library for abstracting and managing migrations, usually to a database.
+
+* [[Getting Started]]
