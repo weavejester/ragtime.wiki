@@ -21,5 +21,28 @@ The ragtime.sql.files library looks for SQL script files in the "migrations" dir
 mkdir migrations
 ```
 
+Next we need two SQL scripts; one to migrate the database schema, and the other to roll it back. These are applied in alphanumeric order, so it's a good idea to add the current date onto the front of the filename:
 
+##### migrations/20120903221323-add-test-table.up.sql
 
+```sql
+CREATE TABLE test_table (id INT);
+```
+
+##### migrations/20120903221323-add-test-table.down.sql
+
+```sql
+DROP TABLE test_table;
+```
+
+When these files are added, you can apply all unapplied migrations with:
+
+```bash
+lein ragtime migrate
+```
+
+And roll back the last migration with:
+
+```bash
+lein ragtime rollback
+```
