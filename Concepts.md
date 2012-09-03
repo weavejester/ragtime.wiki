@@ -60,3 +60,17 @@ to wrap a database connection map. For instance:
   :user "test"
   :password ""}
 ```
+
+## Connections
+
+The `ragtime.core/connection` multimethod is a way of creating a database from a URL. It dispatches off the URL scheme, so if the URL was "jdbc:h2:mem:test_db", it would dispatch off "jdbc".
+
+The ragtime.sql library includes a implementation of the `connection` multimethod that handles JDBC URLs like the one above. To use it, require `ragtime.sql.database`:
+
+```clojure
+(use 'ragtime.core)
+(require 'ragtime.sql.database)
+
+(connection "jdbc:h2:mem:test_db")
+;; The above line is equivalent to the previous SqlDatabase example
+```
