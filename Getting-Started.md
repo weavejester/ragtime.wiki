@@ -11,7 +11,7 @@ We'll be using the included ragtime.sql.files adapter to load our migration. Thi
 In this case, I've set the database to a local MySQL db called "example_db", which I'm accessing as the user "root".
 
 ```clojure
-:dependencies [[ragtime.sql.files "0.3.0"]]
+:dependencies [[ragtime/ragtime.sql.files "0.3.0"]]
 :ragtime {:migrations ragtime.sql.files/migrations
           :database "jdbc:mysql://localhost:3306/example_db?user=root"}
 ```
