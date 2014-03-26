@@ -3,7 +3,7 @@ The easiest way to get started with Ragtime is via the Leiningen plugin.
 Add it to your project file to get going:
 
 ```clojure
-:plugins [[ragtime/ragtime.lein "0.3.4"]]
+:plugins [[ragtime/ragtime.lein "0.3.6"]]
 ```
 
 We'll be using the included ragtime.sql.files adapter to load our migration. This can be configured in your project file, along with the URL of the database the migrations will be applied to.
