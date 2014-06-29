@@ -36,6 +36,8 @@ CREATE TABLE test_table (id INT);
 DROP TABLE test_table;
 ```
 
+Note: If you have comments in your SQL files, make sure you don't use unescaped single quotes. They will break the parser.
+
 When these files are added, you can apply all unapplied migrations with:
 
 ```bash
