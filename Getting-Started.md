@@ -3,7 +3,7 @@ The easiest way to get started with Ragtime is via the Leiningen plugin.
 Add it to your project file to get going:
 
 ```clojure
-:plugins [[ragtime/ragtime.lein "0.3.6"]]
+:plugins [[ragtime/ragtime.lein "0.3.7"]]
 ```
 
 We'll be using the included ragtime.sql.files adapter to load our migration. This can be configured in your project file, along with the URL of the database the migrations will be applied to.
@@ -11,7 +11,7 @@ We'll be using the included ragtime.sql.files adapter to load our migration. Thi
 In this case, I've set the database to a local MySQL db called "example_db", which I'm accessing as the user "root".
 
 ```clojure
-:dependencies [[ragtime/ragtime.sql.files "0.3.6"]]
+:dependencies [[ragtime/ragtime.sql.files "0.3.7"]]
 :ragtime {:migrations ragtime.sql.files/migrations
           :database "jdbc:mysql://localhost:3306/example_db?user=root"}
 ```
