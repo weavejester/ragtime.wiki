@@ -48,7 +48,7 @@ Here's an example of one that modifies the `MemoryDatabase` defined earlier.
    :down (fn [db] (swap! (:data db) dissoc :foo))})
 ```
 
-You can apply a migration to a database using the `migrate` function:
+We can apply a migration to a database using the `migrate` function:
 
 ```clojure
 user=> (ragtime/migrate db add-foo)
@@ -68,4 +68,35 @@ user=> (ragtime/applied-migration-ids db)
 nil
 user=> (-> db :data deref)
 {}
+```
+
+## Indexes
+
+Often we'll want to work with migrations that have already been applied to the database. For example, we may wish to roll back the latest migration. The `Migratable` protocol provides a way of finding the IDs of the migrations applied to the database, but we need some way of associating these IDs with the migrations themselves. In other words, we need a migration index.
+
+An index simply maps IDs to migrations. We can create an index for a collection of migrations by using the `into-index` function:
+
+```clojure
+user=> (def idx (ragtime/into-index [add-foo]))
+#'user/idx
+user=> idx
+{"add-foo" {:id "add-foo", :up ..., :down ...}}
+```
+
+Once we have an index, we can use the `migrate-all` function to update the database with an ordered collection of migrations:
+
+```clojure
+user=> (ragtime/migrate-all db idx [add-foo])
+nil
+user=> (ragtime/applied-migration-ids db)
+("add-foo")
+```
+
+Or to roll back the last migrations applied to the database:
+
+```clojure
+user=> (ragtime/rollback-last db idx)
+nil
+user=> (ragtime/applied-migration-ids db)
+nil
 ```
