@@ -1,51 +1,57 @@
-The easiest way to get started with Ragtime is via the Leiningen plugin.
-
-Add it to your project file to get going:
+First, add the Ragtime dependency to your project:
 
 ```clojure
-:plugins [[ragtime/ragtime.lein "0.3.8"]]
+[ragtime "0.4.0-SNAPSHOT"]
 ```
 
-We'll be using the included ragtime.sql.files adapter to load our migration. This can be configured in your project file, along with the URL of the database the migrations will be applied to.
+Next, create a directory to hold your migrations:
 
-In this case, I've set the database to a local MySQL db called "example_db", which I'm accessing as the user "root".
+```bash
+mkdir -p resources/migrations
+```
+
+A migration may be specified in edn or SQL format. An edn migration is contained in one file, and looks like this:
+
+```edn
+;; resources/migrations/001-foo.edn
+{:up ["CREATE TABLE foo (id int);"]
+ :down ["DROP TABLE foo;"]}
+```
+
+A SQL migration is held in at least two files. One for the "up" SQL:
+
+```sql
+-- resources/migrations/001-foo.up.sql
+CREATE TABLE foo (id int);
+```
+
+And one for the "down" SQL:
+
+```sql
+-- resources/migrations/001-foo.down.sql
+DROP TABLE foo;
+```
+
+It's up to you which format you choose. Once you have at least one migration, you can set up Ragtime. You'll need to build a configuration map that will tell Ragtime how to connect to your database, and where the migrations are. In the example below, we'll put the configuration in the `user` namespace:
 
 ```clojure
-:dependencies [[ragtime/ragtime.sql.files "0.3.8"]]
-:ragtime {:migrations ragtime.sql.files/migrations
-          :database "jdbc:mysql://localhost:3306/example_db?user=root"}
+(ns user
+  (:require [ragtime.jdbc :as jdbc]))
+
+(def config
+  {:database   (jdbc/sql-database {:connection-uri "..."})
+   :migrations (jdbc/load-resources "migrations")})
 ```
 
-The ragtime.sql.files library looks for SQL script files in the "migrations" directory, so we need to create that:
+You can now migrate and rollback your database using that configuration at the REPL:
 
-```bash
-mkdir migrations
-```
-
-Next we need two SQL scripts; one to migrate the database schema, and the other to roll it back. These are applied in alphanumeric order, so it's a good idea to add the current date onto the front of the filename:
-
-##### migrations/20120903221323-add-test-table.up.sql
-
-```sql
-CREATE TABLE test_table (id INT);
-```
-
-##### migrations/20120903221323-add-test-table.down.sql
-
-```sql
-DROP TABLE test_table;
-```
-
-Note: If you have comments in your SQL files, make sure you don't use unescaped single quotes. They will break the parser.
-
-When these files are added, you can apply all unapplied migrations with:
-
-```bash
-lein ragtime migrate
-```
-
-And roll back the last migration with:
-
-```bash
-lein ragtime rollback
+```clojure
+user=> (require '[ragtime.repl :as repl])
+nil
+user=> (repl/migrate config)
+Applying 001-foo
+nil
+user=> (repl/rollback config)
+Rolling back 001-foo
+nil
 ```
