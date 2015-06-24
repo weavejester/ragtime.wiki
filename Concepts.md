@@ -1,76 +1,71 @@
-## Migrations
-
-Migrations consist of a map of two one-argument functions, `:up` and `:down`, and a unique identifier, `:id`.
-
-Here's an example of one that modifies an in-memory atom stored in `(:data db)`:
-
-```clojure
-(def add-dog
-  {:id "add-dog"
-   :up   (fn [db] (swap! (:data db) conj :dog))
-   :down (fn [db] (swap! (:data db) disj :dog))})
-```
-
-You can apply a migration to a database using the `migrate` function, and remove a migration using `rollback`. Ragtime will maintain a list of applied migrations which you can access with the `applied-migrations` function:
-
-```clojure
-(migrate db add-dog)
-
-(applied-migrations db)
-=> [add-dog]
-
-(rollback db add-dog)
-
-(applied-migrations db)
-=> []
-```
-
 ## Databases
 
-The database itself needs to be a type that implements the
-`ragtime.core/Migratable` protocol. If we wanted an in-memory database
-that wrapped an atom, we might implement it as a record:
+Ragtime needs an implementation of the `ragtime.core/Migratable` protocol to tell it how to migrate a particular database.
+
+As an example, we'll create a Migratable in-memory database:
 
 ```clojure
-(defrecord MemoryDatabase [data]
+(require '[ragtime.core :as ragtime])
+
+(defrecord MemoryDatabase [data migrations]
+  ragtime/Migratable
   (add-migration-id [_ id]
-    (swap! data update-in [:migrations] conj id))
+    (swap! migrations conj id))
   (remove-migration-id [_ id]
-    (swap! data update-in [:migrations]
-           (vec (remove (partial = id) %))))
+    (swap! migrations (partial filterv (complement #{id}))))
   (applied-migration-ids [_]
-    (seq (:migrations @data))))
+    (seq @migrations)))
 
 (defn memory-database []
-  (MemoryDatabase. (atom {:migrations []})))
+  (->MemoryDatabase (atom {}) (atom [])))
 ```
 
-It's important that `applied-migration-ids` maintains the order
-migrations were applied in, which is why we're using a vector in this
-example.
-
-The ragtime.sql library includes a `SqlDatabase` record that can be used
-to wrap a database connection map. For instance:
+We can define an new instance of this database, and see that it is empty, and has no migrations:
 
 ```clojure
-#ragtime.sql.database.SqlDatabase{
-  :classname "org.h2.Driver"
-  :subprotocol "h2"
-  :subname "mem:test_db"
-  :user "test"
-  :password ""}
+user=> (def db (memory-database))
+#'user/db
+user=> (-> db :data deref)
+{}
+user=> (ragtime/applied-migrations db)
+nil
 ```
 
-## Connections
+## Migrations
 
-The `ragtime.core/connection` multimethod is a way of creating a database from a URL. It dispatches off the URL scheme, so if the URL was "jdbc:h2:mem:test_db", it would dispatch off "jdbc".
+Migrations are maps that contain three keys:
 
-The ragtime.sql library includes an implementation of the `connection` multimethod that handles JDBC URLs like the one above. To use it, require `ragtime.sql.database`:
+* `:id` - a unique ID for the migration
+* `:up` - a function that applies the migration to a database
+* `:down` - a function that rolls back the migration in a database
+
+Here's an example of one that modifies the `MemoryDatabase` defined earlier.
 
 ```clojure
-(use 'ragtime.core)
-(require 'ragtime.sql.database)
+(def add-foo
+  {:id   "add-foo"
+   :up   (fn [db] (swap! (:data db) assoc :foo 1))
+   :down (fn [db] (swap! (:data db) dissoc :foo))})
+```
 
-(connection "jdbc:h2:mem:test_db")
-;; The above line is equivalent to the previous SqlDatabase example
+You can apply a migration to a database using the `migrate` function:
+
+```clojure
+user=> (ragtime/migrate db add-foo)
+["add-foo"]
+user=> (ragtime/applied-migration-ids db)
+("add-foo")
+user=> (-> db :data deref)
+{:foo 1}
+```
+
+And remove a migration using `rollback`:
+
+```clojure
+user=> (ragtime/migrate db add-foo)
+[]
+user=> (ragtime/applied-migration-ids db)
+nil
+user=> (-> db :data deref)
+{}
 ```
