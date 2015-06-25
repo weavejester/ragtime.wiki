@@ -28,3 +28,19 @@ DROP TABLE foo;
 ```
 
 Ragtime uses the extension (`.up.sql` or `.down.sql`) to determine whether the file represents the "up" or "down" part of the migration.
+
+However, different SQL databases have different restrictions on the commands that can be sent in a single message, so sometimes we need to split up a migration in order to get the database to accept it.
+
+For example, we could split up `001-create-foo.up.sql` into `001-create-foo.up.1.sql`:
+
+```sql
+CREATE TABLE foo (name VARCHAR(100));
+```
+
+And `001-create foo.up.2.sql`:
+
+```sql
+INSERT INTO foo VALUES ('alice'), ('bob');
+```
+
+When splitting up a migration like this, the files should end with `up.<n>.sql` or `down.<n>.sql`, where `<n>` is sequence of numeric digits. Note that **alphanumeric ordering** is used, so if a single migration has more than 9 parts, then start off with `01`, `02`, etc.
