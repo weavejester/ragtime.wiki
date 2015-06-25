@@ -1,8 +1,14 @@
-Ragtime has changed significantly from version 0.3.9 to 0.4.0. This page attempts to sum up the changes.
+Ragtime has changed significantly from version 0.3.9 to 0.4.0.
+
+### Major Changes
 
 Perhaps most prominent change is that there is no longer a dedicated Leiningen plugin. To get the same functionality, see the [[Leiningen Integration]] page.
 
 The `ragtime/ragtime.sql` and `ragtime/ragtime.sql.files` packages have been merged into `ragtime/ragtime.jdbc`.
+
+Ragtime no longer tries to split up a SQL migration, as this is prone to error. Instead, SQL files must be split up manually, dependant on the database being used. See the [[SQL Migrations]] page.
+
+### Minor Changes
 
 The `ragtime.repl` namespace has been introduced to the `ragtime/ragtime.core` package for REPL-based migrate and rollback commands.
 
