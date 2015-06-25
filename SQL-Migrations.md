@@ -1,4 +1,8 @@
-SQL migrations can be written in two ways. The first way is to create a `.edn` file that contains a map that has `:up` and `:down` keys. Both keys should contain an ordered collection of SQL statements.
+SQL migrations can be written in two ways.
+
+### edn
+
+The first way is to create a `.edn` file that contains a map that has `:up` and `:down` keys. Both keys should contain an ordered collection of SQL statements.
 
 For example, we might create a file `resources/migrations/001-create-foo.edn`:
 
@@ -7,6 +11,8 @@ For example, we might create a file `resources/migrations/001-create-foo.edn`:
         "INSERT INTO foo VALUES ('alice'), ('bob')"]
  :down ["DROP TABLE "foo"]}
 ```
+
+### SQL
 
 Alternatively, we can write the SQL directly. The "up" part of the migration will go into a file `resources/migrations/001-create-foo.up.sql`:
 
