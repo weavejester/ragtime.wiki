@@ -100,3 +100,37 @@ nil
 user=> (ragtime/applied-migration-ids db)
 nil
 ```
+
+## Strategies
+
+Occasionally the list of migrations applied to the database will differ to the project's migrations, particularly during development. This results in a conflict, and how Ragtime reacts to this depends on the strategy being used.
+
+For example, consider a database with the following migrations applied:
+
+    A B D
+
+But the project defines migrations:
+
+    A B C D
+
+Ragtime's default strategy is `ragtime.strategy/raise-error`. This will raise an error if the migrations held in the database conflict with those in the project. This strategy is most useful for production, where ideally there should be no conflicts.
+
+However, Ragtime also provides two more strategies. `ragtime.strategy/rebase` will roll back all conflicting migrations, and then re-apply them in the correct order:
+
+    Rolling back D
+    Applying C
+    Applying D
+
+This will result in the project and database migrations matching:
+
+    A B C D
+
+Alternatively, you can use `ragtime.strategy/apply-new`. This will always apply new migrations, irregardless of whether they conflict:
+
+    Applying C
+
+This will result in all migrations applied, but in a different order:
+
+    A B D C
+
+This is useful if the migrations in a project can be applied independently.
