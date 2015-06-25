@@ -7,3 +7,18 @@ For example, we might create a file `resources/migrations/001-create-foo.edn`:
         "INSERT INTO foo VALUES ('alice'), ('bob')"]
  :down ["DROP TABLE "foo"]}
 ```
+
+Alternatively, we can write the SQL directly. The "up" part of the migration will go into a file `resources/migrations/001-create-foo.up.sql`:
+
+```sql
+CREATE TABLE foo (name VARCHAR(100));
+INSERT INTO foo VALUES ('alice'), ('bob');
+```
+
+And the "down" part of the migration will go in `resources/migrations/001-create-foo.down.sql`:
+
+```sql
+DROP TABLE foo;
+```
+
+Ragtime uses the extension (`.up.sql` or `.down.sql`) to determine whether the file represents the "up" or "down" part of the migration.
