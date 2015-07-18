@@ -39,7 +39,7 @@ It's up to you which format you choose. Once you have at least one migration, yo
   (:require [ragtime.jdbc :as jdbc]))
 
 (def config
-  {:database   (jdbc/sql-database {:connection-uri "..."})
+  {:datastore   (jdbc/sql-database {:connection-uri "..."})
    :migrations (jdbc/load-resources "migrations")})
 ```
 
