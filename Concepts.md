@@ -1,14 +1,14 @@
-## Databases
+## Data Stores
 
-Ragtime needs an implementation of the `ragtime.core/Migratable` protocol to tell it how to migrate a particular database.
+The `ragtime.protocols/DataStore` protocol describes a migratable store of data. Ragtime needs an implementation of this protocol to tell it how to record which migrations have been applied.
 
-As an example, we'll create a Migratable in-memory database:
+As an example, we'll create an in-memory data store:
 
 ```clojure
-(require '[ragtime.core :as ragtime])
+(require '[ragtime.protocols :as protocols])
 
 (defrecord MemoryDatabase [data migrations]
-  ragtime/Migratable
+  protocols/DataStore 
   (add-migration-id [_ id]
     (swap! migrations conj id))
   (remove-migration-id [_ id]
@@ -27,7 +27,7 @@ user=> (def db (memory-database))
 #'user/db
 user=> (-> db :data deref)
 {}
-user=> (ragtime/applied-migrations db)
+user=> (protocols/applied-migrations db)
 nil
 ```
 
