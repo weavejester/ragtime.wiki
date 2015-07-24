@@ -33,19 +33,16 @@ nil
 
 ## Migrations
 
-Migrations are maps that contain three keys:
-
-* `:id` - a unique ID for the migration
-* `:up` - a function that applies the migration to a database
-* `:down` - a function that rolls back the migration in a database
+The `ragtime.protocols/Migration` protocol describes a single migration for a particular store. A migration has an identifier, and a `run-up!` and `run-down!` function, which apply and roll back the migration respectively.
 
 Here's an example of one that modifies the `MemoryDatabase` defined earlier.
 
 ```clojure
 (def add-foo
-  {:id   "add-foo"
-   :up   (fn [db] (swap! (:data db) assoc :foo 1))
-   :down (fn [db] (swap! (:data db) dissoc :foo))})
+  (reify protocols/Migration
+    (id [_] "add-foo")
+    (run-up! [_ db] (swap! (:data db) assoc :foo 1))
+    (run-down! [_ db] (swap! (:data db) dissoc :foo))})
 ```
 
 We can apply a migration to a database using the `migrate` function:
