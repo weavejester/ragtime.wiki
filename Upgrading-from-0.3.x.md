@@ -6,7 +6,7 @@ Perhaps most prominent change is that there is no longer a dedicated Leiningen p
 
 The `ragtime/ragtime.sql` and `ragtime/ragtime.sql.files` packages have been merged into `ragtime/ragtime.jdbc`.
 
-Ragtime no longer tries to split up a SQL migration, as this is prone to error. Instead, SQL files must be split up manually, dependent on the database being used. See the [[SQL Migrations]] page.
+Ragtime no longer tries to automatically split up a SQL migration, as this is prone to error. Instead, SQL files must be split up manually, dependent on the database being used. See the [[SQL Migrations]] page.
 
 ### Minor Changes
 
