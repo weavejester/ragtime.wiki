@@ -9,7 +9,7 @@ For example, we might create a file `resources/migrations/001-create-foo.edn`:
 ```edn
 {:up   ["CREATE TABLE foo (name VARCHAR(100))"
         "INSERT INTO foo VALUES ('alice'), ('bob')"]
- :down ["DROP TABLE "foo"]}
+ :down ["DROP TABLE foo"]}
 ```
 
 ### SQL
