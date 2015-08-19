@@ -8,7 +8,7 @@ First, choose a namespace and add a function to load a configuration. In the exa
             [ragtime.repl :as repl]))
 
 (defn load-config []
-  {:database   (jdbc/sql-database "jdbc:h2:file:example.h2")
+  {:datastore  (jdbc/sql-database "jdbc:h2:file:example.h2")
    :migrations (jdbc/load-resources "migrations")})
 ```
 
