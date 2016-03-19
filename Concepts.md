@@ -59,7 +59,7 @@ user=> (-> db :data deref)
 And remove a migration using `rollback`:
 
 ```clojure
-user=> (ragtime/migrate db add-foo)
+user=> (ragtime/rollback db add-foo)
 []
 user=> (ragtime/applied-migration-ids db)
 nil
