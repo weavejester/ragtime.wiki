@@ -14,7 +14,7 @@ A migration may be specified in edn or SQL format. An edn migration is contained
 
 ```edn
 ;; resources/migrations/001-foo.edn
-{:up ["CREATE TABLE foo (id int);"]
+{:up   ["CREATE TABLE foo (id int);"]
  :down ["DROP TABLE foo;"]}
 ```
 
@@ -39,7 +39,7 @@ It's up to you which format you choose. Once you have at least one migration, yo
   (:require [ragtime.jdbc :as jdbc]))
 
 (def config
-  {:datastore   (jdbc/sql-database {:connection-uri "..."})
+  {:datastore  (jdbc/sql-database {:connection-uri "..."})
    :migrations (jdbc/load-resources "migrations")})
 ```
 
