@@ -32,7 +32,7 @@ And one for the "down" SQL:
 DROP TABLE foo;
 ```
 
-It's up to you which format you choose. Once you have at least one migration, you can set up Ragtime. You'll need to build a configuration map that will tell Ragtime how to connect to your database, and where the migrations are. In the example below, we'll put the configuration in the `user` namespace:
+It's up to you which format you choose. Once you have at least one migration, you can set up Ragtime. You'll need to build a [configuration map](https://clojure.github.io/java.jdbc/#clojure.java.jdbc/get-connection) that will tell Ragtime how to connect to your database, and where the migrations are. In the example below, we'll put the configuration in the `user` namespace:
 
 ```clojure
 (ns user
