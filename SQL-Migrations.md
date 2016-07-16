@@ -43,7 +43,7 @@ The second way is to split the migration file into several, numbered to indicate
 CREATE TABLE foo (name VARCHAR(100));
 ```
 
-And `001-create foo.up.2.sql`:
+And `001-create-foo.up.2.sql`:
 
 ```sql
 INSERT INTO foo VALUES ('alice'), ('bob');
