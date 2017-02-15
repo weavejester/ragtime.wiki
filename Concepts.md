@@ -69,7 +69,7 @@ user=> (-> db :data deref)
 
 ## Indexes
 
-Often we'll want to work with migrations that have already been applied to the database. For example, we may wish to roll back the latest migration. The `Migratable` protocol provides a way of finding the IDs of the migrations applied to the database, but we need some way of associating these IDs with the migrations themselves. In other words, we need a migration index.
+Often we'll want to work with migrations that have already been applied to the database. For example, we may wish to roll back the latest migration. The `Migration` protocol provides a way of finding the IDs of the migrations applied to the database, but we need some way of associating these IDs with the migrations themselves. In other words, we need a migration index.
 
 An index simply maps IDs to migrations. We can create an index for a collection of migrations by using the `into-index` function:
 
