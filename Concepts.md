@@ -27,7 +27,7 @@ user=> (def db (memory-database))
 #'user/db
 user=> (-> db :data deref)
 {}
-user=> (protocols/applied-migrations db)
+user=> (protocols/applied-migration-ids db)
 nil
 ```
 
@@ -50,7 +50,7 @@ We can apply a migration to a database using the `migrate` function:
 ```clojure
 user=> (ragtime/migrate db add-foo)
 ["add-foo"]
-user=> (ragtime/applied-migration-ids db)
+user=> (ragtime/applied-migrations db)
 ("add-foo")
 user=> (-> db :data deref)
 {:foo 1}
@@ -61,7 +61,7 @@ And remove a migration using `rollback`:
 ```clojure
 user=> (ragtime/rollback db add-foo)
 []
-user=> (ragtime/applied-migration-ids db)
+user=> (ragtime/applied-migrations db)
 nil
 user=> (-> db :data deref)
 {}
@@ -85,7 +85,7 @@ Once we have an index, we can use the `migrate-all` function to update the datab
 ```clojure
 user=> (ragtime/migrate-all db idx [add-foo])
 nil
-user=> (ragtime/applied-migration-ids db)
+user=> (ragtime/applied-migrations db)
 ("add-foo")
 ```
 
@@ -94,7 +94,7 @@ Or to roll back the last migrations applied to the database:
 ```clojure
 user=> (ragtime/rollback-last db idx)
 nil
-user=> (ragtime/applied-migration-ids db)
+user=> (ragtime/applied-migrations db)
 nil
 ```
 
@@ -122,7 +122,7 @@ This will result in the project and database migrations matching:
 
     A B C D
 
-Alternatively, you can use `ragtime.strategy/apply-new`. This will always apply new migrations, irregardless of whether they conflict:
+Alternatively, you can use `ragtime.strategy/apply-new`. This will always apply new migrations, regardless of whether they conflict:
 
     Applying C
 
