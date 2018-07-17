@@ -6,3 +6,4 @@ Ragtime is a library for abstracting and managing migrations, usually to a datab
 * [[Concepts]]
 * [[SQL Migrations]]
 * [[Leiningen Integration]]
+* [[Third-party Libraries]]
