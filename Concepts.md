@@ -112,7 +112,7 @@ But the project defines migrations:
 
 Ragtime's default strategy is `ragtime.strategy/raise-error`. This will raise an error if the migrations held in the database conflict with those in the project. This strategy is most useful for production, where ideally there should be no conflicts.
 
-However, Ragtime also provides two more strategies. `ragtime.strategy/rebase` will roll back all conflicting migrations, and then re-apply them in the correct order:
+However, Ragtime also provides three more strategies. `ragtime.strategy/rebase` will roll back all conflicting migrations, and then re-apply them in the correct order:
 
     Rolling back D
     Applying C
@@ -131,3 +131,15 @@ This will result in all migrations applied, but in a different order:
     A B D C
 
 This is useful if the migrations in a project can be applied independently.
+
+Last, you can use `ragtime.strategy/ignore-future`. This works as the `ragtime.strategy/raise-error`, except that it does not consider a conflict migrations that may happen in the future. In the example above, this strategy will still raise an error but in contrast to the `ragtime.strategy/raise-error` it will not raise an error if the database has the following migrations applied:
+
+    A B C D E
+
+And the project defines migrations:
+
+    A B C
+
+This will result in no migrations applied, as `A B C` are already there, but it will not raise an error, as `D E` are migrations applied by some future version of the application.
+
+This strategy is useful if you are using [blue/green deployments](https://martinfowler.com/bliki/BlueGreenDeployment.html) with a shared database. In this case, there are two versions of the application running at the same time, and it is common that the new version will have applied some new migrations that the old version does not know about.
