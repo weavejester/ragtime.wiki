@@ -132,7 +132,7 @@ This will result in all migrations applied, but in a different order:
 
 This is useful if the migrations in a project can be applied independently.
 
-Last, you can use `ragtime.strategy/ignore-future`. This works as the `ragtime.strategy/raise-error`, except that it does not consider a conflict migrations that may happen in the future. In the example above, this strategy will still raise an error but in contrast to the `ragtime.strategy/raise-error` it will not raise an error if the database has the following migrations applied:
+Lastly, you can use `ragtime.strategy/ignore-future`. This works as the `ragtime.strategy/raise-error`, except that it does not consider a conflict migrations that may happen in the future. In the example above, this strategy will still raise an error but in contrast to the `ragtime.strategy/raise-error` it will not raise an error if the database has the following migrations applied:
 
     A B C D E
 
