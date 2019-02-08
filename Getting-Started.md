@@ -1,7 +1,7 @@
 First, add the Ragtime dependency to your project:
 
 ```clojure
-[ragtime "0.7.2"]
+[ragtime "0.8.0"]
 ```
 
 Next, create a directory to hold your migrations:
