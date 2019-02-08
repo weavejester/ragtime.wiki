@@ -100,7 +100,7 @@ nil
 
 ## Strategies
 
-Occasionally the list of migrations applied to the database will differ to the project's migrations, particularly during development. This results in a conflict, and how Ragtime reacts to this depends on the strategy being used.
+Occasionally the list of migrations applied to the database will differ from the project's migrations, particularly during development. This results in a conflict, and how Ragtime reacts to this depends on the strategy being used.
 
 For example, consider a database with the following migrations applied:
 
