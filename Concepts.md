@@ -33,7 +33,7 @@ nil
 
 ## Migrations
 
-The `ragtime.protocols/Migration` protocol describes a single migration for a particular store. A migration has an identifier, and a `run-up!` and `run-down!` function, which apply and roll back the migration respectively.
+The `ragtime.protocols/Migration` protocol describes a single migration for a particular store. A migration has an identifier, and a `run-up!` and `run-down!` function, which applies and rolls back the migration respectively.
 
 Here's an example of one that modifies the `MemoryDatabase` defined earlier.
 
