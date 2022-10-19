@@ -37,7 +37,7 @@ CREATE TABLE foo (name VARCHAR(100));
 INSERT INTO foo VALUES ('alice'), ('bob');
 ```
 
-The second way is to split the migration file into several, numbered to indicate the order they should be applied. For example, we could split up `001-create-foo.up.sql` into `001-create-foo.up.1.sql`:
+The second way is to split the migration file into several numbered files to indicate the order they should be applied. For example, we could split up `001-create-foo.up.sql` into `001-create-foo.up.1.sql`:
 
 ```sql
 CREATE TABLE foo (name VARCHAR(100));
