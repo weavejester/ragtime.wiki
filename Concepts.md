@@ -5,7 +5,8 @@ The `ragtime.protocols/DataStore` protocol describes a migratable store of data.
 As an example, we'll create an in-memory data store:
 
 ```clojure
-(require '[ragtime.protocols :as protocols])
+(require '[ragtime.protocols :as protocols]
+         '[ragtime.core :as ragtime])
 
 (defrecord MemoryDatabase [data migrations]
   protocols/DataStore 
