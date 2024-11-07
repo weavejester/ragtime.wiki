@@ -12,18 +12,46 @@ So a basic migration file may contain:
 
 ```edn
 [{:id   "create-table-foo"
-  :up   ["CREATE TABLE foo (name VARCHAR(100))"
-        "INSERT INTO foo VALUES ('alice'), ('bob')"]
+  :up   ["CREATE TABLE foo (name VARCHAR(100))"]
   :down ["DROP TABLE foo"]}]
 ```
 
 If there is only one migration in the file, the outer vector may be omitted. The `:id` key may also be omitted, in which case the ID will be taken from the filename. For example, a file `create-table-foo.edn` could contain:
 
 ```edn
-{:up   ["CREATE TABLE foo (name VARCHAR(100))"
-        "INSERT INTO foo VALUES ('alice'), ('bob')"]
+{:up   ["CREATE TABLE foo (name VARCHAR(100))"]
  :down ["DROP TABLE foo"]}
 ```
+
+These sorts of migrations are common, and since version 0.10.0, Ragtime provides a further advance in the form of the `:do` key:
+
+```edn
+[{:id "create-table-foo"
+  :do [[:create-table foo [name "VARCHAR(100)"]]]}]
+```
+
+The `:do` key contains a collection of vectors that represent reversible commands. The above example is equivalent to the previous examples that used `:up` and `:down`.
+
+You can also omit the migration map entirely:
+
+```edn
+[[:create-table foo [name "VARCHAR(100)"]]]
+```
+
+For migrations defined solely by a vector, the `:id` is generated from the command. In the above case, it would be `create-table-foo` - again, equivalent to all our previous examples.
+
+Ragtime currently supports the following commands for the `:do` key:
+
+| command                                    | description |
+|--------------------------------------------|-------------|
+| `[:create-table name & columns]`           | Create a table with the supplied name and columns. Each column is a vector in the form: `[name definition]` |
+| `[:drop-table name]`                       | Drop the table with the supplied name. |
+| `[:add-column table name definition]`      | Add a new column to an existing table with the supplied name and definition. |
+| `[:rename-column table old-name new-name]` | Rename an existing column in an existing table. |
+| `[:drop-column table name]`                | Drop an existing column on a table with the supplied name. |
+| `[:create-index index-name table columns]` | Create a new index with the supplied name given a table and a vector of column names. |
+| `[:drop-index index-name]`                 | Drop an existing index. |
+
 
 ### SQL
 
