@@ -25,6 +25,8 @@ If there is only one migration in the file, the outer vector may be omitted. The
  :down ["DROP TABLE foo"]}
 ```
 
+The `ragtime.sql/load-migrations` function will load one or more migrations from an edn file. If you want to split your migrations into multiple files or resources, then use the `ragtime.sql/load-directory` and `ragtime.sql/load-resources`.
+
 ### :do notation
 
 These sorts of migrations are common, and since version 0.10.0, Ragtime provides a further advance in the form of the `:do` key:
