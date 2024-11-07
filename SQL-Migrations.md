@@ -2,6 +2,8 @@ SQL migrations can be written in two ways: either as `.sql` files, or as `.edn` 
 
 ## edn
 
+### Basics
+
 An edn migration file consists of one or more migration maps. A migration map consists of three keys:
 
 - `:id` - a unique identifier for the migration
@@ -22,6 +24,8 @@ If there is only one migration in the file, the outer vector may be omitted. The
 {:up   ["CREATE TABLE foo (name VARCHAR(100))"]
  :down ["DROP TABLE foo"]}
 ```
+
+### :do notation
 
 These sorts of migrations are common, and since version 0.10.0, Ragtime provides a further advance in the form of the `:do` key:
 
@@ -52,6 +56,36 @@ Ragtime currently supports the following commands for the `:do` key:
 | `[:create-index index-name table columns]` | Create a new index with the supplied name given a table and a vector of column names. |
 | `[:drop-index index-name]`                 | Drop an existing index. |
 
+### Mixing :do and :up/:down
+
+It's possible to have some migrations that use `:do` and some migrations that use `:up` and `:down` instead. This can be necessary if more complex migrations are required. However, be careful about mixing them, as the `:drop-*` commands rely on searching for their equivalent `:create-*` commands in order to determine how to generate their rollback SQL.
+
+For example:
+
+```edn
+[[:create-table foo [name "VARCHAR(100)"]]
+ [:drop-table foo]]
+```
+
+Will produce:
+
+```edn
+[{:id   "create-table-foo"
+  :up   ["CREATE TABLE foo (name VARCHAR(100))"]
+  :down ["DROP TABLE foo"]}
+ {:id   "drop-table-foo"
+  :up   ["DROP TABLE foo"]
+  :down ["CREATE TABLE foo (name VARCHAR(100))"]}]
+```
+
+Note that in order to generate the `:down` key of the second migration, we need to know the original definition of the table. Ragtime is smart enough to account for column changes, but can't parse custom SQL. This means a migration file like this will fail:
+
+```edn
+[{:id   "create-table-foo"
+  :up   ["CREATE TABLE foo (name VARCHAR(100))"]
+  :down ["DROP TABLE foo"]}
+ [:drop-table foo]]   ;; will fail, as it doesn't know how to recreate the table
+```
 
 ## SQL
 
