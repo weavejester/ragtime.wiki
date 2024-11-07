@@ -1,10 +1,23 @@
-SQL migrations can be written in two ways.
+SQL migrations can be written in two ways: either as `.sql` files, or as `.edn` files.
 
 ### edn
 
-The first way is to create a `.edn` file that contains a map that has `:up` and `:down` keys. Both keys should contain an ordered collection of SQL statements.
+An edn migration file consists of one or more migration maps. A migration map consists of three keys:
 
-For example, we might create a file `resources/migrations/001-create-foo.edn`:
+- `:id` - a unique identifier for the migration
+- `:up` - a vector of SQL statements that apply the migration
+- `:down` - a vector of SQL statements that roll back the migration
+
+So a basic migration file may contain:
+
+```edn
+[{:id   "create-table-foo"
+  :up   ["CREATE TABLE foo (name VARCHAR(100))"
+        "INSERT INTO foo VALUES ('alice'), ('bob')"]
+  :down ["DROP TABLE foo"]}]
+```
+
+If there is only one migration in the file, the outer vector may be omitted. The `:id` key may also be omitted, in which case the ID will be taken from the filename. For example, a file `create-table-foo.edn` could contain:
 
 ```edn
 {:up   ["CREATE TABLE foo (name VARCHAR(100))"
