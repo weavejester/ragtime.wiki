@@ -51,7 +51,7 @@ We can apply a migration to a database using the `migrate` function:
 ```clojure
 user=> (ragtime/migrate db add-foo)
 ["add-foo"]
-user=> (ragtime/applied-migrations db)
+user=> (protocols/applied-migration-ids db)
 ("add-foo")
 user=> (-> db :data deref)
 {:foo 1}
@@ -62,7 +62,7 @@ And remove a migration using `rollback`:
 ```clojure
 user=> (ragtime/rollback db add-foo)
 []
-user=> (ragtime/applied-migrations db)
+user=> (protocols/applied-migration-ids db)
 nil
 user=> (-> db :data deref)
 {}
@@ -86,7 +86,7 @@ Once we have an index, we can use the `migrate-all` function to update the datab
 ```clojure
 user=> (ragtime/migrate-all db idx [add-foo])
 nil
-user=> (ragtime/applied-migrations db)
+user=> (keys (ragtime/applied-migrations db idx))
 ("add-foo")
 ```
 
@@ -95,7 +95,7 @@ Or to roll back the last migrations applied to the database:
 ```clojure
 user=> (ragtime/rollback-last db idx)
 nil
-user=> (ragtime/applied-migrations db)
+user=> (keys (ragtime/applied-migrations db idx))
 nil
 ```
 
