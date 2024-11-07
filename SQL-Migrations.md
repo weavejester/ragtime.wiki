@@ -1,6 +1,6 @@
 SQL migrations can be written in two ways: either as `.sql` files, or as `.edn` files.
 
-### edn
+## edn
 
 An edn migration file consists of one or more migration maps. A migration map consists of three keys:
 
@@ -53,7 +53,7 @@ Ragtime currently supports the following commands for the `:do` key:
 | `[:drop-index index-name]`                 | Drop an existing index. |
 
 
-### SQL
+## SQL
 
 Alternatively, we can write the SQL directly. The "up" part of the migration will go into a file `resources/migrations/001-create-foo.up.sql`:
 
